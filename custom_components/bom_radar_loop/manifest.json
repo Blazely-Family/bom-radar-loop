@@ -1,0 +1,13 @@
+{
+  "domain": "bom_radar_loop",
+  "name": "BoM Radar Loop",
+  "codeowners": ["@taz-personal"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Blazely-Family/bom-radar-loop",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Blazely-Family/bom-radar-loop/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

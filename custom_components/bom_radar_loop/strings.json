@@ -1,0 +1,56 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a BoM radar",
+        "description": "Home Assistant fetches the radar's latest frames from the Bureau of Meteorology and loops them as a camera, so dashboards without internet access still show a moving radar.",
+        "data": {
+          "radar": "Radar"
+        },
+        "data_description": {
+          "radar": "BoM radar product id, as in the radar page's address, for example IDR763 (Hobart, Mt Koonya, 128 km)."
+        }
+      }
+    },
+    "error": {
+      "invalid_radar": "Use the product id, IDR followed by three digits.",
+      "unknown_radar": "BoM has no radar loop with that id.",
+      "no_frames": "BoM lists no frames for that radar right now.",
+      "cannot_connect": "Couldn't reach the Bureau of Meteorology."
+    },
+    "abort": {
+      "already_configured": "That radar is already added."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Loop",
+        "data": {
+          "frames": "Frames",
+          "frame_ms": "Frame time",
+          "hold_ms": "Hold on the newest frame",
+          "refresh_minutes": "Refresh interval"
+        },
+        "data_description": {
+          "frames": "How many of the most recent frames to loop. BoM publishes one every 5 to 10 minutes.",
+          "frame_ms": "How long each frame shows.",
+          "hold_ms": "How long the newest frame stays before the loop restarts.",
+          "refresh_minutes": "How often to fetch new frames and rebuild the loop."
+        }
+      }
+    }
+  },
+  "entity": {
+    "camera": {
+      "loop": {
+        "name": "Loop"
+      }
+    },
+    "sensor": {
+      "latest_frame": {
+        "name": "Latest frame"
+      }
+    }
+  }
+}
