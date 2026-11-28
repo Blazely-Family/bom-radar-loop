@@ -68,7 +68,8 @@ def _label(frame: Image.Image, text: str) -> None:
     font = _font(max(12, frame.height // 30))
     left, top, right, bottom = draw.textbbox((0, 0), text, font=font)
     width, height = right - left, bottom - top
-    x, y = 10, frame.height - height - 16
+    # Above BoM's own UTC stamp line along the bottom edge.
+    x, y = 10, frame.height - height - frame.height // 12
     draw.rectangle((x - 6, y - 6, x + width + 6, y + height + 8), fill=LABEL_BACKGROUND)
     draw.text((x, y - top), text, font=font, fill=LABEL_TEXT)
 
